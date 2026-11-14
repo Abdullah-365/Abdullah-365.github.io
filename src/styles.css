@@ -1542,3 +1542,75 @@ button {
     transition-delay: 0s !important;
   }
 }
+
+/* ---------- Boot: auto-enter and skip ---------- */
+
+.boot-auto {
+  margin: 16px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.boot-skip {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.boot-skip:hover,
+.boot-skip:focus-visible {
+  color: var(--text);
+}
+
+/* ---------- Project pictures and actions ---------- */
+
+.card-shot {
+  display: block;
+  margin: -22px -22px 18px;
+  width: calc(100% + 44px);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background: #050d0a;
+  cursor: pointer;
+}
+.card-shot img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.82;
+  transition:
+    opacity 0.3s,
+    transform 0.5s;
+}
+.card:hover .card-shot img {
+  opacity: 1;
+  transform: scale(1.03);
+}
+.dialog-shot {
+  display: block;
+  margin: 0 0 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #050d0a;
+}
+.dialog-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .card-shot img {
+    transform: none;
+  }
+}

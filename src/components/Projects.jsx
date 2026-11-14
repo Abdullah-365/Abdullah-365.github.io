@@ -5,9 +5,25 @@ import { projects } from '../data/content'
 import { store, useStore } from '../lib/store'
 import { sfx } from '../lib/sound'
 
+const asset = (src) => import.meta.env.BASE_URL + src
+const linkTo = (p) => `#/project/${p.id}`
+const fromHash = () => {
+  const m = location.hash.match(/^#\/project\/([\w-]+)/)
+  return (m && projects.find((p) => p.id === m[1])) || null
+}
+
+function Shot({ image, eager }) {
+  return <img src={asset(image.src)} alt={image.alt} width={image.w} height={image.h} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+}
+
 function Card({ p, i, onOpen, expanded }) {
   return (
     <article className="card panel" style={{ '--i': i }}>
+      {p.image && (
+        <button className="card-shot" onClick={() => onOpen(p)} tabIndex={-1} aria-hidden>
+          <Shot image={p.image} />
+        </button>
+      )}
       <div className="card-head mono">
         <span className="tag">{p.code}</span>
         <span className="dim">{p.term}</span>
@@ -36,6 +52,22 @@ function Card({ p, i, onOpen, expanded }) {
   )
 }
 
+function CopyLink({ project }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(location.origin + location.pathname + linkTo(project))
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {}
+  }
+  return (
+    <button className="btn" onClick={copy}>
+      {copied ? 'Link copied' : 'Copy link to this project'}
+    </button>
+  )
+}
+
 function ProjectDialog({ project, onClose }) {
   const ref = useRef(null)
   useEffect(() => {
@@ -57,6 +89,11 @@ function ProjectDialog({ project, onClose }) {
           </div>
           <DecryptText as="h3" text={project.title} active className="dialog-title" duration={700} />
           <p className="dialog-line">{project.oneLiner}</p>
+          {project.image && (
+            <a className="dialog-shot" href={asset(project.image.src)} target="_blank" rel="noreferrer" title="Open the full-size image">
+              <Shot image={project.image} eager />
+            </a>
+          )}
           <ul className="dialog-details">
             {project.details.map((d) => (
               <li key={d}>{d}</li>
@@ -67,11 +104,14 @@ function ProjectDialog({ project, onClose }) {
               <li key={t}>{t}</li>
             ))}
           </ul>
-          {project.link && (
-            <a className="btn btn-primary" href={project.link} target="_blank" rel="noreferrer">
-              {project.linkLabel ?? 'View on GitHub'}
-            </a>
-          )}
+          <div className="dialog-actions">
+            {project.link && (
+              <a className="btn btn-primary" href={project.link} target="_blank" rel="noreferrer">
+                {project.linkLabel ?? 'View on GitHub'}
+              </a>
+            )}
+            <CopyLink project={project} />
+          </div>
         </div>
       )}
     </dialog>
@@ -80,12 +120,26 @@ function ProjectDialog({ project, onClose }) {
 
 export default function Projects() {
   const mode = useStore((s) => s.mode)
-  const [open, setOpen] = useState(null)
+  // The open project lives in the address (#/project/<id>), so it can be linked and shared.
+  const [open, setOpen] = useState(fromHash)
+
+  useEffect(() => {
+    const sync = () => setOpen(fromHash())
+    window.addEventListener('hashchange', sync)
+    if (fromHash()) document.getElementById('projects')?.scrollIntoView()
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+
+  const close = () => {
+    if (fromHash()) history.replaceState(null, '', location.pathname + location.search + '#projects')
+    setOpen(null)
+  }
   const featured = projects.filter((p) => p.featured)
   const archive = projects.filter((p) => !p.featured)
 
   const openFile = (p) => {
     if (store.get().sound) sfx.select()
+    history.replaceState(null, '', linkTo(p))
     setOpen(p)
   }
 
@@ -113,7 +167,7 @@ export default function Projects() {
           ))}
         </ul>
       </div>
-      <ProjectDialog project={open} onClose={() => setOpen(null)} />
+      <ProjectDialog project={open} onClose={close} />
     </Section>
   )
 }

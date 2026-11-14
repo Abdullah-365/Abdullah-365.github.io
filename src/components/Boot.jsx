@@ -10,6 +10,9 @@ const LINES = [
   ['> ', 'payload: 5 files · status ', 'ENCRYPTED'],
 ]
 
+const AUTO_ENTER_SECONDS = 6
+export const isProjectLink = () => typeof location !== 'undefined' && location.hash.startsWith('#/project/')
+
 export const CLEARANCES = [
   { id: 'recruiter', key: '1', label: 'Recruiter', desc: 'The 30-second brief, then the highlights' },
   { id: 'engineer', key: '2', label: 'Engineer', desc: 'Full technical depth, plus hidden flags' },
@@ -20,7 +23,16 @@ export default function Boot() {
   const mode = useStore((s) => s.mode)
   const sound = useStore((s) => s.sound)
   // A returning visitor in the same tab session skips straight past the handshake.
-  const [resumed] = useState(() => !!store.get().mode)
+  // So does anyone arriving on a link to one project: they came for that, not the intro.
+  const [resumed] = useState(() => {
+    if (store.get().mode) return true
+    if (!isProjectLink()) return false
+    store.set({ mode: 'recruiter' })
+    return true
+  })
+  // Nobody has to choose: the recruiter view opens by itself unless the visitor starts picking.
+  const [countdown, setCountdown] = useState(AUTO_ENTER_SECONDS)
+  const [choosing, setChoosing] = useState(false)
   const [shown, setShown] = useState(resumed || reducedMotion ? LINES.length : 0)
   const [leaving, setLeaving] = useState(false)
   const [gone, setGone] = useState(false)
@@ -60,11 +72,23 @@ export default function Boot() {
   }, [shown])
 
   useEffect(() => {
+    if (resumed || leaving || choosing || shown < LINES.length) return
+    if (countdown <= 0) {
+      enter('recruiter')
+      return
+    }
+    const t = setTimeout(() => setCountdown((c) => c - 1), 1000)
+    return () => clearTimeout(t)
+  }, [resumed, leaving, choosing, shown, countdown])
+
+  useEffect(() => {
     if (gone) return
     const onKey = (e) => {
       const c = CLEARANCES.find((c) => c.key === e.key)
       if (c && shown >= LINES.length) enter(c.id)
       else if (shown < LINES.length) setShown(LINES.length)
+      else if (e.key === 'Escape') enter('recruiter')
+      else if (e.key === 'Tab' || e.key.startsWith('Arrow')) setChoosing(true)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -97,7 +121,7 @@ export default function Boot() {
               'Select a clearance level to decrypt:'
             )}
           </p>
-          <div className="boot-options">
+          <div className="boot-options" onPointerEnter={() => setChoosing(true)}>
             {CLEARANCES.map((c, i) => (
               <button key={c.id} ref={i === 0 ? first : null} className={`boot-option ${mode === c.id ? 'is-picked' : ''}`} onClick={() => enter(c.id)} disabled={!ready}>
                 <span className="boot-key">[{c.key}]</span>
@@ -106,6 +130,14 @@ export default function Boot() {
               </button>
             ))}
           </div>
+          {ready && !leaving && (
+            <p className="boot-auto">
+              {choosing ? 'Take your time.' : `Opening the recruiter view in ${countdown}s.`}{' '}
+              <button className="boot-skip" onClick={() => enter('recruiter')}>
+                Skip the intro →
+              </button>
+            </p>
+          )}
           <button className="boot-sound" onClick={() => store.set({ sound: !sound })} disabled={!ready}>
             sound: <span className={sound ? 'ok' : 'dim'}>{sound ? 'on' : 'off'}</span>
           </button>

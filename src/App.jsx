@@ -1,5 +1,4 @@
-import { useEffect, useRef } from 'react'
-import Scene from './components/Scene'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import Boot from './components/Boot'
 import Nav from './components/Nav'
 import { Hero, Brief } from './components/Hero'
@@ -9,6 +8,9 @@ import { Terminal, Toast } from './components/Terminal'
 import { files } from './data/content'
 import { consoleBanner } from './lib/flags'
 import { live, store } from './lib/store'
+
+// three.js is most of the download. It loads on its own, after the page is readable.
+const Scene = lazy(() => import('./components/Scene'))
 
 let bannerShown = false
 
@@ -52,7 +54,9 @@ export default function App() {
 
   return (
     <>
-      <Scene portal={orbitLayer} />
+      <Suspense fallback={null}>
+        <Scene portal={orbitLayer} />
+      </Suspense>
       <div className="orbit-layer" ref={orbitLayer} />
       <div className="scanlines" aria-hidden />
       <Nav />
