@@ -12,7 +12,7 @@ export const profile = {
   seeking: 'Cybersecurity, SOC or IT infrastructure co-op and part-time roles',
   about: [
     "I'm a fifth-semester Cybersecurity student at Seneca Polytechnic. I like taking systems apart to see how they break, then rebuilding them so they don't.",
-    "I've migrated flat networks into VLAN security zones, traced persistence through memory dumps and registry hives, and locked down identities in Microsoft Entra ID. On the support desk at Seneca ITS I keep classrooms running. In applied research I built LLM-powered Python pipelines.",
+    "I've migrated flat networks into VLAN security zones, traced persistence through memory dumps and registry hives, and locked down identities in Microsoft Entra ID. I'm currently a Lab Assistant for Seneca's School of IT Administration & Security, supporting the Cisco and Aruba networking labs and the security labs. In applied research I built LLM-powered Python pipelines.",
     "Right now I'm building AI agents, and the harness controls that keep them from going rogue.",
   ],
   stats: [
@@ -27,7 +27,8 @@ export const brief = [
   'Honours BIT, Cybersecurity, Seneca Polytechnic, semester 5 (expected Aug 2028)',
   'Hands-on network segmentation, firewall automation, vulnerability assessment, DFIR and Entra ID IAM',
   'Applied AI research: LLM-powered Python data pipelines with Seneca CIAIT and Spatial Laser',
-  'Front-line IT support at Seneca ITS: classroom tech, HyFlex, incident logging and escalation',
+  'Lab Assistant, School of IT Administration & Security: supporting Cisco and Aruba networking labs and security labs',
+  'Earlier: front-line IT support at Seneca ITS (classroom tech, HyFlex, incident logging and escalation)',
   'Vice President of the Cyber Cafe Club',
 ]
 
@@ -224,16 +225,30 @@ export const projects = [
 
 export const experience = [
   {
-    start: '2026-09',
+    start: '2026-11',
     end: 'now',
     level: 'ACTIVE',
+    role: 'Lab Assistant (part-time)',
+    org: 'Seneca Polytechnic · School of Information Technology Administration & Security',
+    place: 'Newnham Campus, Toronto, ON',
+    details: [
+      'Support faculty and students in the computer, networking and security labs, troubleshooting lab equipment, virtual machines and connectivity so labs run on schedule.',
+      'Help students troubleshoot Cisco and Aruba routers and switches over console and SSH (PuTTY): VLANs, trunking, inter-VLAN routing, OSPF and IP addressing.',
+      'Guide students through security lab setups, including isolated virtual networks, firewalls and vulnerability scanning tools, while keeping lab traffic contained.',
+      'Reset and prepare network devices and lab stations between classes, document recurring issues and escalate hardware or infrastructure problems to faculty and technical staff.',
+      'Coach with guiding questions rather than answers, upholding academic integrity while students build their own troubleshooting skills.',
+    ],
+  },
+  {
+    start: '2026-09',
+    end: '2026-11',
+    level: 'INFO',
     role: 'ITS Student Lab Monitor and HyFlex Ambassador',
     org: 'Seneca Polytechnic · Information Technology Services',
     place: 'Toronto, ON',
     details: [
-      'First-line support for classroom computers, logins, touch panels, podium controls, projectors, microphones and cameras, keeping lectures on schedule.',
-      'Set up and troubleshoot Zoom and MS Teams sessions, classroom AV and network connectivity for HyFlex (in-person and remote) classes.',
-      'Log and route incidents, document every troubleshooting step, escalate complex issues and close the loop with users.',
+      'First-line support for classroom computers, AV and network connectivity, including Zoom and MS Teams sessions for HyFlex (in-person and remote) classes.',
+      'Logged and routed incidents, documented each troubleshooting step and escalated complex issues.',
     ],
   },
   {
@@ -291,7 +306,7 @@ export const education = [
 // Rendered as an nmap scan. Ports are picked to match the service.
 export const skills = [
   { port: '443/tcp', service: 'https', label: 'Security and analysis', items: ['Wireshark', 'Nmap', 'Metasploit', 'BloodHound', 'Nessus', 'OpenVAS (Greenbone)', 'OWASP ZAP', 'Suricata', 'Wazuh', 'ModSecurity', 'Splunk', 'ELK Stack', 'Velociraptor', 'CVE/CVSS'] },
-  { port: '53/udp', service: 'domain', label: 'Networking and infrastructure', items: ['Cisco IOS', 'VLANs', 'STP', 'OSPF (FRRouting)', 'pfSense', 'Proxmox', 'Firewalls', 'VPN', 'TLS/PKI', 'DNS/DHCP', 'Active Directory', 'Linux Server', 'Windows Server'] },
+  { port: '53/udp', service: 'domain', label: 'Networking and infrastructure', items: ['Cisco IOS and Aruba switching and routing', 'Console/SSH (PuTTY)', 'VLANs', 'STP', 'OSPF (FRRouting)', 'pfSense', 'Proxmox', 'Firewalls', 'VPN', 'TLS/PKI', 'DNS/DHCP', 'Active Directory', 'Linux Server', 'Windows Server'] },
   { port: '389/tcp', service: 'ldap', label: 'Identity and cloud', items: ['Microsoft Entra ID', 'Keycloak SSO', 'MFA', 'Conditional Access', 'PIM', 'SSPR', 'Azure Key Vault', 'Defender for Cloud Apps'] },
   { port: '22/tcp', service: 'ssh', label: 'Automation and programming', items: ['Python', 'Bash', 'Ansible', 'SQL', 'FastAPI', 'Git', 'Docker', 'Podman', 'Kubernetes'] },
   { port: '8080/tcp', service: 'http-proxy', label: 'AI and data', items: ['LLM APIs', 'AI agents', 'Tool calling', 'RAG', 'MCP', 'pandas', 'Data visualization'] },
