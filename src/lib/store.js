@@ -29,10 +29,11 @@ const validMode = (m) => (MODES.includes(m) ? m : null)
 const validFlags = (f) => (Array.isArray(f) ? [...new Set(f.filter((i) => Number.isInteger(i) && i >= 0 && i < 5))] : [])
 
 let state = {
-  mode: validMode(readSession('clearance')),
-  booted: false,
+  mode: validMode(readSession('clearance')) || 'recruiter',
+  booted: true,
+  handshake: false,
   sound: read('sound', false) === true,
-  unlocked: [], // section ids that have been decrypted
+  unlocked: [], // section ids that have been revealed
   active: 'hero',
   flags: validFlags(read('flags', [])), // indexes of captured flags
   toast: null, // { id, title, text }
@@ -73,7 +74,7 @@ export const live = {
   scroll: 0, // px
   heroProgress: 0, // 0 at top, 1 after one viewport
   velocity: 0,
-  decrypt: 0, // 0 = ciphertext cloud, 1 = ordered core
+  decrypt: 1, // 0 = ciphertext cloud, 1 = ordered core
   pulse: 0, // spikes when something unlocks
 }
 

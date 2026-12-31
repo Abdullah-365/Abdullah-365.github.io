@@ -4,9 +4,11 @@ import DecryptText from './DecryptText'
 import { education, experience, profile, skills } from '../data/content'
 import { useInView } from '../lib/useScramble'
 
+const asset = (src) => import.meta.env.BASE_URL + src
+
 export function About() {
   return (
-    <Section id="about" index="01" file="about.enc" dir="about/" title="Breaking things, then fixing them properly">
+    <Section id="about" index="01" label="About" file="about.enc" dir="about/" title="Security engineering, validated on real infrastructure">
       <div className="about">
         <div className="about-text">
           {profile.about.map((p) => (
@@ -15,36 +17,36 @@ export function About() {
           <div className="stats">
             {profile.stats.map((s) => (
               <div key={s.label} className="stat panel">
-                <DecryptText as="span" text={s.value} className="stat-value mono" />
+                <DecryptText as="span" text={s.value} className="stat-value mono" duration={450} />
                 <span className="stat-label">{s.label}</span>
               </div>
             ))}
           </div>
         </div>
-        <div className="term panel mono" aria-label="whoami terminal">
+        <div className="term panel mono" aria-label="Candidate snapshot terminal">
           <div className="term-bar">
             <i />
             <i />
             <i />
-            <span>visitor@abdullah.sec: ~</span>
+            <span>profile@abdullah1.dev: ~</span>
           </div>
           <div className="term-body">
             <p>
               <span className="ok">$</span> whoami
             </p>
-            <p className="out">abdullah</p>
+            <p className="out">abdullah · Toronto, ON</p>
+            <p>
+              <span className="ok">$</span> cat academic_standing.txt
+            </p>
+            <p className="out">3.9 / 4.0 GPA · 2× President&apos;s Honour List · 3× Merit Scholarship</p>
             <p>
               <span className="ok">$</span> cat focus.txt
             </p>
-            <p className="out">network security · DFIR · IAM · secure AI agents</p>
+            <p className="out">Win/AD Security · AppSec · Network Defense · DFIR · Secure AI</p>
             <p>
-              <span className="ok">$</span> cat status.txt
+              <span className="ok">$</span> cat availability.txt
             </p>
-            <p className="out">semester 5 of 8 · seeking co-op · part-time</p>
-            <p>
-              <span className="ok">$</span> uptime
-            </p>
-            <p className="out">5 semesters, 0 days without learning</p>
+            <p className="out">Summer 2027 Co-op / Internship (May 2027 · 4 or 8 mo)</p>
             <p>
               <span className="ok">$</span> <span className="cursor" />
             </p>
@@ -57,18 +59,29 @@ export function About() {
 
 export function Experience() {
   return (
-    <Section id="experience" index="03" file="experience.enc" dir="experience/" title="Event log" kicker="Pulled from the SIEM, newest first.">
+    <Section
+      id="experience"
+      index="02"
+      label="Experience"
+      file="experience.enc"
+      dir="experience/"
+      title="Experience, leadership & academic honours"
+      kicker="Campus security labs, applied AI research, student community leadership, and verified academic standing."
+    >
       <ol className="log">
         {experience.map((e, i) => (
           <li key={e.role} className="log-row panel" style={{ '--i': i }}>
             <div className="log-meta mono">
               <span className={`level ${e.level === 'ACTIVE' ? 'level-active' : ''}`}>{e.level}</span>
               <span className="dim">
-                {e.start} → {e.end}
+                {e.start} – {e.end}
               </span>
             </div>
             <div className="log-main">
-              <DecryptText as="h3" text={e.role} className="log-role" />
+              <div className="log-title-row">
+                <DecryptText as="h3" text={e.role} className="log-role" duration={420} />
+                {e.note && <span className="log-note mono">{e.note}</span>}
+              </div>
               <p className="log-org mono">
                 {e.org} {e.place && <span className="dim">· {e.place}</span>}
               </p>
@@ -82,58 +95,79 @@ export function Experience() {
         ))}
       </ol>
 
-      <div className="chain">
-        <p className="chain-head mono">
-          <span className="dim">$</span> openssl verify -show_chain education.pem
+      <div className="edu-wrap">
+        <p className="edu-head mono">
+          <span className="dim">//</span> education &amp; verified academic honours
         </p>
-        <ol className="chain-list">
-          {[...education].reverse().map((ed, i) => (
-            <li key={ed.title} className="chain-cert panel">
-              <span className="tag mono">{i === 0 ? 'ROOT CA' : 'INTERMEDIATE'}</span>
-              <strong>{ed.title}</strong>
-              <span className="dim">
-                {ed.org} · {ed.when}
-              </span>
-            </li>
-          ))}
-          <li className="chain-cert chain-leaf panel">
-            <span className="tag mono">LEAF</span>
-            <strong>abdullah.sec</strong>
-            <span className="dim">you are here</span>
-          </li>
-        </ol>
-        <p className="chain-ok mono">
-          education.pem: <span className="ok">OK</span>
-        </p>
+        <div className="edu-card panel">
+          <div className="edu-top">
+            <div>
+              <span className="tag mono">HONOURS DEGREE</span>
+              <h3 className="edu-degree">{education.degree}</h3>
+              <p className="edu-school mono">
+                {education.school} <span className="dim">· {education.location} · {education.when}</span>
+              </p>
+              <p className="edu-standing">{education.standing}</p>
+            </div>
+            <div className="edu-gpa">
+              <span className="mono edu-gpa-val">{education.gpa}</span>
+              <span className="mono dim edu-gpa-lbl">Cumulative GPA</span>
+            </div>
+          </div>
+
+          <ul className="edu-honours">
+            {education.honours.map((h) => (
+              <li key={h}>
+                <span className="ok" aria-hidden>★</span> {h}
+              </li>
+            ))}
+          </ul>
+
+          <div className="edu-courses-wrap">
+            <span className="mono dim edu-courses-lbl">SELECTED A+ SECURITY COURSEWORK</span>
+            <ul className="edu-courses mono">
+              {education.coursework.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </Section>
   )
 }
 
 export function Skills() {
-  const [ref, seen] = useInView({ threshold: 0.2 })
+  const [ref, seen] = useInView({ threshold: 0.15 })
   const total = skills.reduce((n, s) => n + s.items.length, 0)
   return (
-    <Section id="skills" index="04" file="skills.enc" dir="skills/" title="Open ports" kicker={`A service scan of everything I run: ${total} tools across ${skills.length} services.`}>
+    <Section
+      id="skills"
+      index="04"
+      label="Skills"
+      file="skills.enc"
+      dir="skills/"
+      title="Technical stack & security domains"
+      kicker={`Verified tools, platforms, languages, and frameworks across ${skills.length} security domains (${total} capabilities).`}
+    >
       <div ref={ref} className={`nmap term panel mono ${seen ? 'is-scanning' : ''}`}>
         <div className="term-bar">
           <i />
           <i />
           <i />
-          <span>nmap</span>
+          <span>capabilities · abdullah1.dev</span>
         </div>
         <div className="term-body">
           <p>
-            <span className="ok">$</span> nmap -sV -p- abdullah.sec
+            <span className="ok">$</span> nmap -sV -p- abdullah1.dev
           </p>
-          <p className="dim">Starting Nmap 7.95 · Nmap scan report for abdullah.sec (127.0.0.1)</p>
-          <p className="dim">Host is up (0.00042s latency).</p>
+          <p className="dim">Starting Nmap 7.95 · Service scan report for abdullah1.dev</p>
           <div className="nmap-table" role="table" aria-label="Skills by category">
             <div className="nmap-row nmap-th" role="row">
               <span role="columnheader">PORT</span>
               <span role="columnheader">STATE</span>
               <span role="columnheader">SERVICE</span>
-              <span role="columnheader">VERSION</span>
+              <span role="columnheader">CAPABILITIES</span>
             </div>
             {skills.map((s, i) => (
               <div key={s.port} className="nmap-row" role="row" style={{ '--i': i }}>
@@ -152,9 +186,7 @@ export function Skills() {
             ))}
           </div>
           <p className="dim nmap-done">
-            Service detection performed. {skills.length} services up, 0 filtered.
-            <br />
-            Nmap done: 1 IP address (1 host up) scanned in 5 semesters.
+            {skills.length} security domains verified · 0 unverified certifications listed.
           </p>
         </div>
       </div>
@@ -172,12 +204,20 @@ export function Contact() {
     } catch {}
   }
   return (
-    <Section id="contact" index="05" file="contact.enc" dir="contact/" title="Open a secure channel" kicker={`I'm looking for ${profile.seeking}. Recruiters, engineers and fellow CTF players are all welcome.`}>
+    <Section
+      id="contact"
+      index="05"
+      label="Contact"
+      file="contact.enc"
+      dir="contact/"
+      title="Get in touch"
+      kicker={`Seeking ${profile.seeking}. Recruiters, hiring managers, engineers, and fellow CTF players are welcome to reach out.`}
+    >
       <div className="contact">
         <div className="contact-main panel">
-          <p className="mono dim">primary endpoint</p>
+          <p className="mono dim">primary contact</p>
           <a className="contact-email" href={`mailto:${profile.email}`}>
-            <DecryptText text={profile.email} duration={1100} />
+            <DecryptText text={profile.email} duration={650} />
           </a>
           <div className="contact-cta">
             <a className="btn btn-primary" href={`mailto:${profile.email}`}>
@@ -186,6 +226,9 @@ export function Contact() {
             <button className="btn" onClick={copy}>
               {copied ? 'Copied ✓' : 'Copy address'}
             </button>
+            <a className="btn" href={asset(profile.resume)} target="_blank" rel="noreferrer">
+              Resume PDF ↗
+            </a>
           </div>
         </div>
         <div className="contact-side">
@@ -213,9 +256,9 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="footer mono">
-      <span>© {new Date().getFullYear()} Abdullah</span>
-      <span className="dim">built from scratch with React Three Fiber · no trackers, no cookies</span>
-      <a href="#hero">back to the core ↑</a>
+      <span>© {new Date().getFullYear()} Abdullah · Toronto, ON</span>
+      <span className="dim">React Three Fiber · strict CSP · zero trackers, zero cookies</span>
+      <a href="#hero">back to top ↑</a>
     </footer>
   )
 }

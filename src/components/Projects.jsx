@@ -17,6 +17,7 @@ function Shot({ image, eager }) {
 }
 
 function Card({ p, i, onOpen, expanded }) {
+  const extLabel = p.badge === 'live app' ? 'Live tool ↗' : 'GitHub ↗'
   return (
     <article className="card panel" style={{ '--i': i }}>
       {p.image && (
@@ -29,7 +30,8 @@ function Card({ p, i, onOpen, expanded }) {
         <span className="dim">{p.term}</span>
         {p.link && <span className="card-live">● {p.badge ?? 'public repo'}</span>}
       </div>
-      <DecryptText as="h3" text={p.title} className="card-title" />
+      <DecryptText as="h3" text={p.title} className="card-title" duration={420} />
+      {p.metric && <p className="card-metric mono">{p.metric}</p>}
       <p className="card-line">{p.oneLiner}</p>
       {expanded && (
         <ul className="card-details">
@@ -43,11 +45,18 @@ function Card({ p, i, onOpen, expanded }) {
           <li key={t}>{t}</li>
         ))}
       </ul>
-      <button className="card-open mono" onClick={() => onOpen(p)}>
-        <span>open file</span>
-        <span aria-hidden>→</span>
-        <span className="sr-only">: {p.title}</span>
-      </button>
+      <div className="card-actions mono">
+        <button className="card-open" onClick={() => onOpen(p)}>
+          <span>Case study</span>
+          <span aria-hidden>→</span>
+          <span className="sr-only">: {p.title}</span>
+        </button>
+        {p.link && (
+          <a className="card-ext" href={p.link} target="_blank" rel="noreferrer">
+            {extLabel}
+          </a>
+        )}
+      </div>
     </article>
   )
 }
@@ -87,7 +96,8 @@ function ProjectDialog({ project, onClose }) {
               esc ✕
             </button>
           </div>
-          <DecryptText as="h3" text={project.title} active className="dialog-title" duration={700} />
+          <DecryptText as="h3" text={project.title} active className="dialog-title" duration={450} />
+          {project.metric && <p className="card-metric mono">{project.metric}</p>}
           <p className="dialog-line">{project.oneLiner}</p>
           {project.image && (
             <a className="dialog-shot" href={asset(project.image.src)} target="_blank" rel="noreferrer" title="Open the full-size image">
@@ -107,7 +117,7 @@ function ProjectDialog({ project, onClose }) {
           <div className="dialog-actions">
             {project.link && (
               <a className="btn btn-primary" href={project.link} target="_blank" rel="noreferrer">
-                {project.linkLabel ?? 'View on GitHub'}
+                {project.linkLabel ?? 'View on GitHub'} ↗
               </a>
             )}
             <CopyLink project={project} />
@@ -144,7 +154,15 @@ export default function Projects() {
   }
 
   return (
-    <Section id="projects" index="02" file="projects.enc" dir="projects/" title="Things I've built and broken" kicker="Labs, coursework and open source. Open any file for the full write-up.">
+    <Section
+      id="projects"
+      index="03"
+      label="Projects"
+      file="projects.enc"
+      dir="projects/"
+      title="Selected security tooling & architecture"
+      kicker="Open-source tools, live deployments, and enterprise lab builds. Open any project for the full architecture and validation notes."
+    >
       <div className="cards">
         {featured.map((p, i) => (
           <Card key={p.id} p={p} i={i} onOpen={openFile} expanded={mode === 'engineer'} />
@@ -152,7 +170,7 @@ export default function Projects() {
       </div>
       <div className="archive panel">
         <p className="archive-head mono">
-          <span className="dim">$</span> ls -l ./archive <span className="dim">· {archive.length} more files</span>
+          <span className="dim">$</span> ls -l ./labs-and-coursework <span className="dim">· {archive.length} more projects</span>
         </p>
         <ul>
           {archive.map((p) => (

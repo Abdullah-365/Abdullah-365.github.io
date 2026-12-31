@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#040b08"/>
+      <stop offset="100%" stop-color="#071510"/>
+    </linearGradient>
+    <pattern id="grid3" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#7cf2b0" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg3)"/>
+  <rect width="1280" height="800" fill="url(#grid3)"/>
+
+  <rect x="44" y="34" width="1192" height="732" rx="8" fill="#050e0a" stroke="#7cf2b0" stroke-opacity="0.34" stroke-width="1.5"/>
+  <text x="80" y="88" fill="#7cf2b0" font-family="ui-monospace, Consolas, monospace" font-size="15" letter-spacing="1.5">OPEN-SOURCE INFRASTRUCTURE AUTOMATION · MIT LICENSE</text>
+  <text x="80" y="130" fill="#e3efe8" font-family="system-ui, Segoe UI, sans-serif" font-size="32" font-weight="700">Agent_skills · Cyber Range &amp; Virtual Lab Orchestration</text>
+  <rect x="970" y="74" width="230" height="32" rx="4" fill="#7cf2b0" fill-opacity="0.12" stroke="#7cf2b0" stroke-opacity="0.45"/>
+  <text x="1085" y="95" text-anchor="middle" fill="#7cf2b0" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="600">PROXMOX VE · VMWARE</text>
+
+  <rect x="80" y="168" width="1120" height="78" rx="6" fill="#081a13" stroke="#7cf2b0" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="110" y="202" fill="#7cf2b0" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="700">DECLARATIVE SKILL.MD RUNBOOKS</text>
+  <text x="110" y="228" fill="#c8d6ce" font-family="system-ui, Segoe UI, sans-serif" font-size="16">Translates natural-language topology requests into repeatable hypervisor, VLAN, firewall, and guest-provisioning operations</text>
+
+  <g transform="translate(80, 276)">
+    <rect x="0" y="0" width="544" height="364" rx="6" fill="#081711" stroke="#7cf2b0" stroke-opacity="0.35" stroke-width="1.5"/>
+    <rect x="24" y="24" width="154" height="28" rx="4" fill="#7cf2b0" fill-opacity="0.14" stroke="#7cf2b0" stroke-opacity="0.45"/>
+    <text x="101" y="43" text-anchor="middle" fill="#7cf2b0" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">proxmox-lab</text>
+    <text x="24" y="88" fill="#e3efe8" font-family="system-ui, Segoe UI, sans-serif" font-size="24" font-weight="700">Proxmox VE Cluster Control</text>
+    <line x1="24" y1="108" x2="520" y2="108" stroke="#7cf2b0" stroke-opacity="0.18"/>
+    <g font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c8d6ce">
+      <text x="24" y="146"><tspan fill="#7cf2b0">▸</tspan> QEMU VMs &amp; LXC container lifecycle</text>
+      <text x="24" y="184"><tspan fill="#7cf2b0">▸</tspan> Cloud-Init injection &amp; QEMU Guest Agent exec</text>
+      <text x="24" y="222"><tspan fill="#7cf2b0">▸</tspan> SDN bridges, VXLAN zones &amp; 802.1Q VLAN trunks</text>
+      <text x="24" y="260"><tspan fill="#7cf2b0">▸</tspan> Clean-state snapshots &amp; dynamic Ansible inventory</text>
+      <text x="24" y="298"><tspan fill="#7cf2b0">▸</tspan> Multi-VM enterprise cyber-range provisioning</text>
+    </g>
+
+    <rect x="576" y="0" width="544" height="364" rx="6" fill="#081711" stroke="#7cf2b0" stroke-opacity="0.35" stroke-width="1.5"/>
+    <rect x="600" y="24" width="166" height="28" rx="4" fill="#7cf2b0" fill-opacity="0.14" stroke="#7cf2b0" stroke-opacity="0.45"/>
+    <text x="683" y="43" text-anchor="middle" fill="#7cf2b0" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="700">vmware-lab-ops</text>
+    <text x="600" y="88" fill="#e3efe8" font-family="system-ui, Segoe UI, sans-serif" font-size="24" font-weight="700">Distributed VMware Lab Ops</text>
+    <line x1="600" y1="108" x2="1096" y2="108" stroke="#7cf2b0" stroke-opacity="0.18"/>
+    <g font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#c8d6ce">
+      <text x="600" y="146"><tspan fill="#7cf2b0">▸</tspan> vmrun automation, cloning &amp; .vmx configuration</text>
+      <text x="600" y="184"><tspan fill="#7cf2b0">▸</tspan> Custom VMnet &amp; isolated LAN segment routing</text>
+      <text x="600" y="222"><tspan fill="#7cf2b0">▸</tspan> Multi-hop SSH jump-host pivoting across labs</text>
+      <text x="600" y="260"><tspan fill="#7cf2b0">▸</tspan> Stateless iptables firewall rule engineering</text>
+      <text x="600" y="298"><tspan fill="#7cf2b0">▸</tspan> Snapshot rollback &amp; emergency service recovery</text>
+    </g>
+  </g>
+
+  <rect x="80" y="668" width="1120" height="58" rx="6" fill="#081812" stroke="#7cf2b0" stroke-opacity="0.22"/>
+  <text x="106" y="703" fill="#93a99d" font-family="ui-monospace, Consolas, monospace" font-size="15">github.com/Abdullah-365/Agent_skills  ·  Compatible with SKILL.md coding &amp; infrastructure agents</text>
+</svg>

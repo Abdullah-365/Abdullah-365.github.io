@@ -264,6 +264,7 @@ function Orbit({ portal }) {
   const nodes = useRef([])
   const labels = useRef([])
   const unlocked = useStore((s) => s.unlocked)
+  const mode = useStore((s) => s.mode)
   const tmp = useMemo(() => new THREE.Vector3(), [])
   const ndc = useMemo(() => new THREE.Vector3(), [])
   const center = useMemo(() => new THREE.Vector3(), [])
@@ -276,7 +277,7 @@ function Orbit({ portal }) {
     group.current.parent.getWorldPosition(center)
     const camDist = state.camera.position.distanceTo(center)
     const show = booted ? THREE.MathUtils.clamp(1 - live.heroProgress * 3.5, 0, 1) : 0
-    if (!heroText.current.length) heroText.current = [...document.querySelectorAll('.hero-name .decrypt-ghost, .hero-tagline .decrypt-ghost, .hero-cta .btn')]
+    if (!heroText.current.length) heroText.current = [...document.querySelectorAll('.hero-kicker, .hero-name .decrypt-ghost, .hero-tagline .decrypt-ghost, .hero-meta, .hero-cta .btn')]
     const boxes = show > 0 && heroText.current.map((el) => el.getBoundingClientRect())
     files.forEach((f, i) => {
       const n = nodes.current[i]
@@ -294,7 +295,7 @@ function Orbit({ portal }) {
         ndc.copy(tmp).project(state.camera)
         const x = ((ndc.x + 1) / 2) * state.size.width
         const y = ((1 - ndc.y) / 2) * state.size.height - 34
-        if (boxes.some((b) => x > b.left - 64 && x < b.right + 64 && y > b.top - 16 && y < b.bottom + 16)) clear = 0.06
+        if (boxes.some((b) => x > b.left - 72 && x < b.right + 72 && y > b.top - 24 && y < b.bottom + 24)) clear = 0
       }
       const o = show * behind * clear
       l.style.opacity = o
@@ -328,7 +329,7 @@ function Orbit({ portal }) {
                   tabIndex={-1}
                 >
                   <span className="orbit-icon" aria-hidden>{isOpen ? '◇' : '◆'}</span>
-                  {isOpen ? f.dir : f.file}
+                  {mode === 'engineer' ? (isOpen ? f.dir : f.file) : f.label}
                 </button>
               </Html>
             </group>

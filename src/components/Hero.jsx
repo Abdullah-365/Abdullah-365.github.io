@@ -2,46 +2,52 @@ import DecryptText from './DecryptText'
 import { brief, profile } from '../data/content'
 import { store, useStore } from '../lib/store'
 
+const asset = (src) => import.meta.env.BASE_URL + src
+
 export function Hero() {
   const booted = useStore((s) => s.booted)
-  const mode = useStore((s) => s.mode)
   return (
     <section id="hero" className="hero">
+      <div className="hero-scrim" aria-hidden />
       <div className={`hero-inner ${booted ? 'is-on' : ''}`}>
         <p className={`hero-kicker mono fade ${booted ? 'in' : ''}`}>
-          <span className="dim">//</span> identity decrypted <span className="dim">·</span> clearance <span className="ok">{mode || 'pending'}</span>
+          <span className="ok">●</span> {profile.availabilityShort}
         </p>
-        <DecryptText as="h1" text={profile.name} active={booted} duration={1500} delay={500} tick className="hero-name" />
-        <DecryptText as="p" text={profile.tagline.join('  ·  ')} active={booted} duration={1200} delay={1300} className="hero-tagline" />
+        <DecryptText as="h1" text={profile.name} active={booted} duration={700} delay={60} tick className="hero-name" />
+        <DecryptText as="p" text={profile.tagline.join('  ·  ')} active={booted} duration={650} delay={180} className="hero-tagline" />
         <p className={`hero-meta mono fade d2 ${booted ? 'in' : ''}`}>
-          {profile.location} <span className="dim">·</span> {profile.school} <span className="dim">·</span> <span className="ok">● open to co-op</span>
+          {profile.location} <span className="dim">·</span> {profile.school} <span className="dim">·</span>{' '}
+          <span className="ok">{profile.honoursShort}</span>
         </p>
         <div className={`hero-cta fade d3 ${booted ? 'in' : ''}`}>
           <a href="#projects" className="btn btn-primary">
-            Decrypt the files
+            Explore Projects
           </a>
-          <a href="#contact" className="btn">
-            Open a secure channel
+          <a href="#experience" className="btn">
+            Experience &amp; Honours
+          </a>
+          <a href={asset(profile.resume)} target="_blank" rel="noreferrer" className="btn">
+            Resume PDF ↗
           </a>
         </div>
       </div>
       <p className={`hero-hint mono fade d4 ${booted ? 'in' : ''}`}>
-        5 encrypted files in orbit · click one, or scroll <span className="bounce">↓</span>
+        Scroll to explore · 5 interactive nodes in orbit <span className="bounce">↓</span>
       </p>
     </section>
   )
 }
 
-// A short strip under the hero that changes with the visitor's clearance level.
+// Executive summary strip under the hero, adapted to the active view mode.
 export function Brief() {
   const mode = useStore((s) => s.mode)
   const flags = useStore((s) => s.flags)
   if (mode === 'recruiter')
     return (
-      <aside className="brief panel" aria-label="Recruiter brief">
+      <aside className="brief panel" aria-label="Executive brief">
         <div className="brief-head mono">
-          <span className="tag">CLEARANCE: RECRUITER</span>
-          <span className="dim">30-second brief</span>
+          <span className="tag">EXECUTIVE BRIEF</span>
+          <span className="dim">Summer 2027 Internships</span>
         </div>
         <p className="brief-seeking">
           Seeking <strong>{profile.seeking}</strong>.
@@ -52,14 +58,17 @@ export function Brief() {
           ))}
         </ul>
         <div className="brief-cta">
-          <a className="btn btn-primary" href={`mailto:${profile.email}`}>
-            Email me
+          <a className="btn btn-primary" href={asset(profile.resume)} target="_blank" rel="noreferrer">
+            Resume PDF ↗
           </a>
-          <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
+          <a className="btn" href={`mailto:${profile.email}`}>
+            Email Abdullah
           </a>
           <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
-            GitHub
+            GitHub ↗
+          </a>
+          <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn ↗
           </a>
         </div>
       </aside>
@@ -67,9 +76,9 @@ export function Brief() {
   if (mode === 'engineer')
     return (
       <aside className="brief brief-slim panel mono" aria-label="Engineer mode">
-        <span className="tag">CLEARANCE: ENGINEER</span>
+        <span className="tag">VIEW: ENGINEER · CTF</span>
         <span>
-          Technical details are expanded on every file. There are <span className="ok">5 flags</span> hidden on this site ({flags.length}/5 found).{' '}
+          Technical details are expanded on every project card. There are <span className="ok">5 flags</span> hidden on this site ({flags.length}/5 found).{' '}
           <button className="link" onClick={() => store.set({ terminal: true })}>
             Open the terminal
           </button>
@@ -77,9 +86,9 @@ export function Brief() {
       </aside>
     )
   return (
-    <aside className="brief brief-slim panel mono" aria-label="Visitor mode">
-      <span className="tag">CLEARANCE: VISITOR</span>
-      <span>Look around. You can change your clearance level from the top bar at any time.</span>
+    <aside className="brief brief-slim panel mono" aria-label="Overview mode">
+      <span className="tag">VIEW: OVERVIEW</span>
+      <span>Clean portfolio view. Switch between Recruiter and Engineer · CTF modes from the top bar anytime.</span>
     </aside>
   )
 }

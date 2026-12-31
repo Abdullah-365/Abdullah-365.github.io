@@ -15,7 +15,7 @@ const rand = (c) => {
 export const scrambleOf = (text) => [...text].map(rand).join('')
 
 // Returns `text` scrambled into ciphertext that resolves left to right once `active` is true.
-export function useScramble(text, active, { duration = 900, delay = 0, tick = false } = {}) {
+export function useScramble(text, active, { duration = 450, delay = 0, tick = false } = {}) {
   const [out, setOut] = useState(() => (reducedMotion ? text : scrambleOf(text)))
   const [done, setDone] = useState(reducedMotion)
   const raf = useRef(0)

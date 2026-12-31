@@ -1,21 +1,20 @@
-# Cipher Core · abdullah.sec
+# Cipher Core · abdullah1.dev
 
-My portfolio. It starts encrypted: visitors complete a TLS-style handshake, pick a clearance level, and the site decrypts around a 3D core made of ~4,000 hex glyphs.
+Portfolio for **Abdullah** — Honours BIT (Cybersecurity) student at Seneca Polytechnic in Toronto (**3.9 / 4.0 GPA**, **2× President's Honour List**, **3× Merit Scholarship**), seeking **Summer 2027 Cybersecurity Internships & Co-op (May 2027 · 4 or 8 months)**.
 
 **Live:** https://abdullah1.dev
 
 ## Features
 
-- **3D cipher core:** a custom GLSL shader renders every particle as a hex glyph. Glyphs morph from a scattered ciphertext cloud into a sphere, bulge toward the cursor and glitch when you scroll fast. Built with React Three Fiber, with bloom post-processing.
-- **Clearance levels:** Recruiter gets a 30-second brief, Engineer gets expanded technical details, and Visitor gets the default tour.
-- **Sections that decrypt themselves:** each section shows a decrypt bar as it scrolls into view. Experience is a SIEM event log, education is a certificate chain, skills are an `nmap` scan.
-- **Hidden CTF:** five flags are hidden across the site. Submit them in the terminal (bottom right, or press `` ` ``). Submissions are checked against SHA-256 hashes, so the bundle has no answer list.
-- **Considerate:** honours `prefers-reduced-motion`, lighter scene on phones and slower GPUs, sound is off by default, no trackers, no cookies.
-- **Locked down:** a Content Security Policy that only allows the site's own scripts, fonts bundled with the site (no third-party requests), validated browser storage, and Dependabot for dependency updates.
+- **Instant Recruiter-First Experience:** Loads directly into an executive-ready, scrollable portfolio with a downloadable PDF resume (`public/Abdullah_Resume.pdf`), verified honours & metrics, and one-click external links on every project card.
+- **Interactive View Modes:** Switch anytime between **Recruiter** (30-second executive brief), **Engineer · CTF** (expanded technical write-ups, subtle scanlines, and `.enc` filenames), and **Overview** — plus an optional on-demand **Replay TLS intro** handshake overlay.
+- **3D Cipher Core:** A custom GLSL shader renders ~4,200 hex glyphs around an interactive geometric core built with React Three Fiber, bloom post-processing, and scroll-linked orbit nodes.
+- **Hidden CTF (5 Flags):** Five flags remain hidden across the site (`source`, `console`, `crawler`, `core dump`, and `hex`). Submit them in the bottom-right terminal (or press `` ` ``). Answers are validated against SHA-256 hashes.
+- **Hardened & Considerate:** Strict Content Security Policy (`vite.config.js`), bundled self-hosted fonts, zero trackers/cookies, `prefers-reduced-motion` support, and lighter rendering on mobile/low-power devices.
 
 ## Editing content
 
-Everything the site says lives in [`src/data/content.js`](src/data/content.js): profile, projects, experience, education and skills.
+All profile text, honours, experience, projects, and skills live in [`src/data/content.js`](src/data/content.js).
 
 ## Running locally
 
@@ -26,8 +25,8 @@ npm run dev
 
 ## Deploying
 
-Every push to `main` builds the site and publishes it to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). In the repo settings, **Pages → Source** must be set to **GitHub Actions**.
+Every push to `main` builds and publishes to GitHub Pages via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
 
 ## Stack
 
-React 19 · Three.js · React Three Fiber · drei · postprocessing · Vite
+React 19 · Three.js · React Three Fiber · drei · postprocessing · Vite 8

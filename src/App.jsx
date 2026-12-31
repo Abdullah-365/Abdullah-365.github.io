@@ -7,7 +7,7 @@ import Projects from './components/Projects'
 import { Terminal, Toast } from './components/Terminal'
 import { files } from './data/content'
 import { consoleBanner } from './lib/flags'
-import { live, store } from './lib/store'
+import { live, store, useStore } from './lib/store'
 
 // three.js is most of the download. It loads on its own, after the page is readable.
 const Scene = lazy(() => import('./components/Scene'))
@@ -16,6 +16,7 @@ let bannerShown = false
 
 export default function App() {
   const orbitLayer = useRef(null)
+  const mode = useStore((s) => s.mode)
 
   useEffect(() => {
     if (!bannerShown) consoleBanner()
@@ -53,20 +54,20 @@ export default function App() {
   }, [])
 
   return (
-    <>
+    <div className={`app mode-${mode}`}>
       <Suspense fallback={null}>
         <Scene portal={orbitLayer} />
       </Suspense>
       <div className="orbit-layer" ref={orbitLayer} />
-      <div className="scanlines" aria-hidden />
+      {mode === 'engineer' && <div className="scanlines" aria-hidden />}
       <Nav />
       <main>
         <Hero />
         <div className="content">
           <Brief />
           <About />
-          <Projects />
           <Experience />
+          <Projects />
           <Skills />
           <Contact />
         </div>
@@ -75,6 +76,6 @@ export default function App() {
       <Terminal />
       <Toast />
       <Boot />
-    </>
+    </div>
   )
 }
